@@ -1,0 +1,125 @@
+/* =========================
+   Party Time Page Styling
+========================= */
+
+.partytime-section {
+    background: #ffffff;
+    padding: 80px 40px;
+}
+
+.party-title {
+    font-size: 2.3rem;
+    color: #007bff;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    font-style: italic;
+    position: relative;
+}
+
+.party-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #007bff, #00d4ff);
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+.party-subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.animate-img {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border-top-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.animate-img:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* 🎉 Event Gallery */
+.event-gallery {
+    background: #f9fbfd;
+    padding: 70px 20px;
+}
+
+.section-heading {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #444;
+    position: relative;
+}
+
+.section-heading::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #007bff, #00d4ff);
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+.event-card {
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.event-title {
+    color: #007bff;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.event-desc {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .partytime-section {
+        padding: 50px 20px;
+    }
+    .party-title {
+        font-size: 1.8rem;
+    }
+    .party-subtitle {
+        font-size: 1rem;
+    }
+}
+
+
+.party-intro {
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: all 0.4s ease;
+}
+
+.party-intro:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.party-intro ul li {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #333;
+}

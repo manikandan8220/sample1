@@ -1,0 +1,108 @@
+{% extends 'mainapp/base.html' %}
+
+{% load static %}
+
+{% block title %}Donate{% endblock %}
+
+{% block content %}
+
+
+<div class="container py-5">
+    {% if section.title %} 
+        <h1 class="text-center mb-4 py-3" style="color: #df0fa4; font-style: italic;">
+            {{ section.title }}
+        </h1>
+    {% endif %}
+
+    <div class="row mt-4 align-items-start">
+        <!-- Image -->
+        <div class="col-md-12 mb-4 text-center">
+            {% if section.image %}
+                <img src="{{ section.image.url }}" class="img-fluid rounded" style="max-height:300px; object-fit:cover;" alt="AdviceTalk Image">
+            {% endif %}
+        </div>
+
+        <!-- Left (Tamil) -->
+        <div class="col-md-6 mb-3">
+            {% if section.left_content %}
+                <p style="font-size:1rem; color:#333;">{{ section.left_content }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Right (English) -->
+        <div class="col-md-6 mb-3">
+            {% if section.right_content %}
+                <p style="font-size:1rem; font-style:italic; color:#555;">{{ section.right_content }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<!-- ,,,,,,,,,,,,,,,,,,,,,,,,expence ...................-->
+
+<div class="container py-2">
+    {% if expense_section.title %}
+        <h1 class="text-center mb-4 py-3" style="color: chocolate; font-style: italic;">
+            {{ expense_section.title }}
+        </h1>
+    {% endif %}
+    {% if expense_section.subtitle %}
+        <p class="text-center mb-4" style="color:#dcdc16; font-size: 32px;">{{ expense_section.subtitle }}</p>
+    {% endif %}
+
+    <div class="row text-center">
+        {% for container in expense_section.containers.all %}
+            <div class="col-md-4 col-sm-6 mb-4">
+                {% if container.image %}
+                    <img src="{{ container.image.url }}" class="img-fluid mb-2 rounded" style="max-height:200px; object-fit:cover;" alt="Expense Image">
+                {% endif %}
+                <p style="color: rgb(98, 3, 68);">{{ container.content }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+<!-- service section -->
+
+
+
+<div class="container py-5">
+    {% if service_section.title %}
+        <h1 class="text-center mb-4" style="color: orange; font-style: italic;">
+            {{ service_section.title }}
+        </h1>
+    {% endif %}
+    {% if service_section.subtitle %}
+        <p class="text-center mb-4" style="color:#68d806;font-size: 20px;">{{ service_section.subtitle }}</p>
+    {% endif %}
+
+    {% for container in service_section.containers.all %}
+        <div class="row align-items-center mb-4">
+            <!-- Left side: Name + Image -->
+               <div class="col-md-4 text-center">
+                    {% if container.image %}
+                        <img 
+                            src="{{ container.image.url }}" 
+                            alt="{{ container.name }}" 
+                            class="img-fluid rounded mb-2 shadow-sm" 
+                            style="max-height:200px; width:auto; object-fit:cover; border:2px solid #007bff; padding:2px;"
+                        >
+                    {% endif %}
+                    <h5 class="mt-2" style="color: rgb(213, 10, 50);">{{ container.name }}</h5>
+                </div>
+
+
+            <!-- Right side: 3 Subcontents -->
+            <div class="col-md-8" style="color: rgb(235, 17, 243); font-size: 20px ; font-style: italic;">
+                {% if container.subcontent1 %}<p>{{ container.subcontent1 }}</p>{% endif %}
+                {% if container.subcontent2 %}<p>{{ container.subcontent2 }}</p>{% endif %}
+                {% if container.subcontent3 %}<p>{{ container.subcontent3 }}</p>{% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Our Story{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mainapp/css/ourstory.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+
+
+<!-- 🌐 English Section -->
+{% if story %}
+  <div class="english-section text-center mb-5">
+    <h2>{{ story.title_en }}</h2>
+    <p>{{ story.subtitle_en }}</p>
+
+    {% if story.image_en %}
+      <div class="text-center">
+        <img src="{{ story.image_en.url }}" alt="{{ story.title_en }}" class="img-fluid rounded shadow">
+      </div>
+    {% endif %}
+  </div>
+{% else %}
+  <p>No English story content found.</p>
+{% endif %}
+
+
+{% if story.title_ta %}
+  <div class="tamil-section text-center mt-5">
+    <h2>{{ story.title_ta }}</h2>
+    <p>{{ story.subtitle_ta }}</p>
+
+    {% if story.image_ta %}
+      <div class="text-center">
+        <img src="{{ story.image_ta.url }}" alt="{{ story.title_ta }}" class="img-fluid rounded shadow">
+      </div>
+    {% endif %}
+  </div>
+{% else %}
+  <p>No Tamil story content found.</p>
+{% endif %}
+
+
+<hr class="my-5">
+
+<!-- 🇮🇳 Tamil Section -->
+
+
+<section class="content-section py-5">
+  <div class="container">
+    {% for section in sections %}
+      <div class="section-item d-flex flex-column flex-md-row align-items-center mb-5 p-3 border rounded shadow-sm"
+           style="transition: all 0.3s ease; background:#fff;"
+           onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)';"
+           onmouseout="this.style.transform='none'; this.style.boxShadow='0 2px 6px rgba(0,0,0,0.05)';">
+        
+        <!-- Text -->
+        <div class="section-text me-md-4 mb-3 mb-md-0" style="flex:1;">
+          <h3 class="text-center py-3" 
+              style="color: rgb(214, 96, 182); font-style: italic; font-size: 32px; border-bottom: 2px solid rgb(214, 96, 182); display: inline-block; padding-bottom:5px;">
+            {{ section.heading }}
+          </h3>
+          <p style="color: rgb(10, 10, 10); font-style: italic;">{{ section.subcontent }}</p>
+        </div>
+
+        <!-- Image -->
+        <div class="section-image" style="flex:1; text-align:center;">
+          <img src="{{ section.image.url }}" alt="{{ section.heading }}" 
+               class="img-fluid rounded border"
+               style="max-height:250px; object-fit:cover; border:3px solid #6f42c1; box-shadow:0 3px 10px rgba(0,0,0,0.1); transition: all 0.3s ease;"
+               onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='#d63384';"
+               onmouseout="this.style.transform='scale(1)'; this.style.borderColor='#6f42c1';">
+        </div>
+
+      </div>
+    {% empty %}
+      <p class="text-center text-muted">No Tamil sections found.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+
+
+
+<section class="team-section py-5">
+  <div class="container">
+    
+    <!-- ✅ Section Title & Subtitle -->
+    <div class="text-center mb-5">
+      <h2 style="color:#8B0000; font-weight:700; font-size:2.2rem;">Board of Trustees</h2>
+      <p style="color:#2ed07f; font-style:italic; font-size:1.1rem;">
+        "Our cooperation can achieve more than we could on our own."
+      </p>
+    </div>
+
+    <!-- ✅ Team Members -->
+    <div class="row">
+      {% for member in team_members %}
+      <div class="col-lg-4 col-md-6 col-sm-12 text-center mb-4 d-flex align-items-stretch">
+        <div class="team-card p-4 rounded shadow-sm w-100"
+             style="border:1px solid rgb(128, 0, 34); transition: all 0.3s ease; background:#fff;"
+             onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)';"
+             onmouseout="this.style.transform='none'; this.style.boxShadow='0 2px 6px rgba(0,0,0,0.05)';">
+
+          {% if member.image %}
+          <div class="mb-3 d-inline-block" style="position:relative;">
+            <img src="{{ member.image.url }}" alt="{{ member.name }}"
+                 class="img-fluid rounded-circle"
+                 style="width:150px; height:150px; border:1px solid red; border-radius:50%; 
+                        box-shadow:0 3px 8px rgba(0,0,0,0.1); transition: all 0.3s ease;"
+                 onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='darkred';"
+                 onmouseout="this.style.transform='scale(1)'; this.style.borderColor='red';">
+          </div>
+          {% endif %}
+
+          <h5 class="mt-2 fw-semibold" style="color: rgb(13, 159, 175);">{{ member.name }}</h5>
+          <p style="color: coral;">{{ member.designation }}</p>
+          <p style="font-size:0.95rem; font-style: italic; color:#121010;">{{ member.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+
+
+
+{% endblock %}
+

@@ -1,0 +1,44 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Activities{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mainapp/css/activities.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ==============================
+     🌟 PRODUCT DASHBOARD SECTION
+================================ -->
+<section class="dashboard-container py-5">
+  <div class="container">
+    <h1 class="text-center mb-5 section-heading">🌟 Product Dashboard</h1>
+
+    <div class="row g-4">
+      {% for product in products %}
+      <div class="col-md-4 col-lg-3">
+        <div class="product-card h-100 p-3 rounded shadow-sm">
+          <div class="img-box mb-3 text-center">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid product-img">
+            {% else %}
+              <img src="{% static 'mainapp/images/placeholder.png' %}" alt="No image" class="img-fluid product-img">
+            {% endif %}
+          </div>
+          <div class="product-content text-center">
+            <h3 class="product-name">{{ product.name }}</h3>
+            {% if product.description %}
+              <hr class="divider">
+              <p class="product-desc">{{ product.description }}</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center">No products available.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

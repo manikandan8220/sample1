@@ -1,0 +1,112 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Home | {{ navbar.site_name|default:"Science Park" }}{% endblock %}
+
+{% block content %}
+
+<!-- ✅ CAROUSEL -->
+<div id="scienceCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    {% for slide in carousel_items %}
+      <div class="carousel-item {% if forloop.first %}active{% endif %}">
+        <img src="{{ slide.image.url }}" class="d-block w-100" style="height: 500px;" alt="{{ slide.heading }}">
+        <div class="carousel-caption curved-box">
+          {% if slide.heading %}<h5>{{ slide.heading }}</h5>{% endif %}
+          {% if slide.line1 %}<p>{{ slide.line1 }}</p>{% endif %}
+          {% if slide.line2 %}<p>{{ slide.line2 }}</p>{% endif %}
+          {% if slide.line3 %}<p>{{ slide.line3 }}</p>{% endif %}
+          {% if slide.button_text %}
+            <button class="discover-btn">{{ slide.button_text }}</button>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <div class="carousel-item active">
+        <img src="{% static 'mainapp/images/car1.jpeg' %}" class="d-block w-100" style="height: 500px;" alt="Slide">
+        <div class="carousel-caption curved-box">
+          <h5>Away from screens</h5>
+          <p>🌟 The most unique indoor play place for Primary level Students!</p>
+          <button class="discover-btn">Discover More</button>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#scienceCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#scienceCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- ✅ EDUCATION SECTIONS -->
+<section class="education-wow py-5">
+  <div class="container">
+    {% for sec in sections %}
+      <div class="edu-card row align-items-center my-5 {% cycle '' 'flex-row-reverse' %}">
+        <div class="col-md-6 p-4">
+          {% if sec.title %}<h2 class="edu-title">{{ sec.title }}</h2>{% endif %}
+          {% if sec.subtitle %}<p class="edu-subtitle">{{ sec.subtitle }}</p>{% endif %}
+        </div>
+        <div class="col-md-6 text-center">
+          {% if sec.image %}
+            <div class="edu-img-wrap">
+              <img src="{{ sec.image.url }}" alt="{{ sec.title }}" class="img-fluid rounded shadow">
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center">No Education Sections available.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ✅ PRODUCTS -->
+<section class="dashboard-container py-5">
+  <div class="container">
+    <h1 class="text-center mb-5">🌟 Product Dashboard</h1>
+    <div class="row g-4">
+      {% for product in products %}
+        <div class="col-md-4 col-lg-3">
+          <div class="product-card h-100 shadow-sm p-3 rounded">
+            <div class="img-box mb-3 text-center">
+              {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded">
+              {% else %}
+                <img src="{% static 'mainapp/images/placeholder.png' %}" alt="No image" class="img-fluid rounded">
+              {% endif %}
+            </div>
+            <div class="product-content text-center">
+              <h3 class="h5">{{ product.name }}</h3>
+              {% if product.description %}
+                <hr>
+                <p>{{ product.description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-center">No products available.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ✅ CALL TO ACTION -->
+{% if cta %}
+<section class="cta-section text-center py-5">
+  <div class="container">
+    <h2 class="mb-3">{{ cta.title }}</h2>
+    {% if cta.subtitle %}<p class="lead">{{ cta.subtitle }}</p>{% endif %}
+    {% if cta.phone %}<p class="fw-bold">{{ cta.phone }}</p>{% endif %}
+    {% if cta.button_link and cta.button_text %}
+      <a href="{{ cta.button_link }}" class="cta-btn btn btn-primary mt-3">{{ cta.button_text }}</a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

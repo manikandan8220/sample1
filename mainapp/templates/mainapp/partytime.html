@@ -1,0 +1,132 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Party Time{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mainapp/css/partytime.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="partytime-section py-5">
+  <div class="container">
+    {% if content %}
+      <div class="row align-items-center mb-5">
+        <!-- Left side text -->
+        <div class="col-md-6">
+          <h2 class="party-title " style="color: coral;font-style: italic; font-size: 48px;">{{ content.title }}</h2>
+          <p class="party-subtitle" style="color: rgb(8, 117, 106); font-size: 17px;">{{ content.subtitle }}</p>
+        </div>
+        <!-- Right side image -->
+       <div class="col-md-6 text-center">
+        {% if content.right_image %}
+          <img 
+            src="{{ content.right_image.url }}" 
+            alt="{{ content.title }}" 
+            class="img-fluid rounded shadow-lg animate-img"
+            style="border:3px solid #ff5722; border-radius:15px; padding:4px; max-height:300px; object-fit:cover;"
+          >
+        {% endif %}
+      </div>
+
+      </div>
+    {% else %}
+      <p class="text-center">No party content found.</p>
+    {% endif %}
+  </div>
+</section>
+
+
+
+<section class="party-section ">
+  <div class="container text-center">
+    <h2 class="party-title mb-5" style="color: darksalmon; font-style: italic;font-size: 42px;"> Party Time Highlights </h2>
+
+    <div class="row g-4 justify-content-center">
+      {% for item in containers %}
+        <div class="col-md-3 col-sm-6 mb-4">
+  <div class="party-card shadow-sm rounded p-3 text-center" 
+       style="background:#fff; border:1px solid #ddd;">
+       
+          {% if item.image %}
+            <div class="party-image-box" 
+                style="border:3px solid #0084ff; border-radius:15px; overflow:hidden; padding:4px;">
+              <img src="{{ item.image.url }}" 
+                  alt="{{ item.name }}" 
+                  class="img-fluid party-img"
+                  style="border-radius:12px; max-height:220px; object-fit:cover; width:100%;">
+            </div>
+          {% endif %}
+          
+          <h5 class="party-name mt-3" style="color:#6a0542; font-weight:600; font-style: italic;">
+            {{ item.name }}
+          </h5>
+        </div>
+      </div>
+
+      {% empty %}
+        <p>No containers added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- kural -->
+
+<section class="kural-section py-5">
+  <div class="container text-center">
+    {% if kural %}
+      <!-- Tamil Quote -->
+      <div class="mb-5">
+        <h2 class="fw-bold mb-3" style="color: #ff5722;font-style: italic;">தமிழ் குறள்</h2>
+        <blockquote class="fs-4 mb-2" style="color: gold;">{{ kural.kural_ta }}</blockquote>
+        <p class="text-muted">- {{ kural.writer_ta }}</p>
+      </div>
+
+      <!-- English Quote -->
+      <div>
+        <h2 class="fw-bold mb-3" style="color: #ff5722;font-style: italic;">English Quote</h2>
+        <blockquote class="fs-5 mb-2"style="color: gold;">{{ kural.kural_en }}</blockquote>
+        <p class="text-muted">- {{ kural.writer_en }}</p>
+      </div>
+    {% else %}
+      <p>No kural added yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ✅ Party Intro Section -->
+
+
+<section class="party-intro container py-5">
+  <div class="row align-items-center">
+    <div class="col-md-7">
+      <h3 class="fw-bold text-center text-md-start" style="font-style: italic; color:#135475;">
+        “ {{ intro.quote }} ”
+      </h3>
+      <p class="mt-4" style="line-height:1.7; font-size:1.05rem; font-style: italic;">
+        {{ intro.description }}
+      </p>
+      {% if intro.sub_description %}
+      <p style="line-height:1.7; font-size:1.05rem;color: #be1f7f;">
+        {{ intro.sub_description }}
+      </p>
+      {% endif %}
+
+      <ul class="mt-4" style="list-style:none; padding:0;font-style: italic;">
+        {% if intro.point1 %}<li>🎂 {{ intro.point1 }}</li>{% endif %}
+        {% if intro.point2 %}<li>🎁 {{ intro.point2 }}</li>{% endif %}
+        {% if intro.point3 %}<li>🎉 {{ intro.point3 }}</li>{% endif %}
+      </ul>
+    </div>
+
+    <div class="col-md-5 text-center">
+      {% if intro.image %}
+        <img src="{{ intro.image.url }}" alt="Party Image" class="img-fluid rounded shadow" style="border-radius:20px;">
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

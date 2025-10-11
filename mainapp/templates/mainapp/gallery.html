@@ -1,0 +1,86 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Gallery{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mainapp/css/gallery.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Party Section -->
+<div class="container py-5">
+    {% if party.title %}
+        <h1 style="color: darkmagenta; font-style: italic;" class="mb-3 text-center ">{{ party.title }}</h1>
+    {% endif %}
+    {% if party.subtitle %}
+        <p style="color: darkorange;" class="lead mb-4 text-center">{{ party.subtitle }}</p>
+    {% endif %}
+
+    <div class="row mt-4">
+        <!-- Left Side -->
+        <div class="col-md-6 mb-4">
+            {% if party.left_video %}
+                <video width="100%" controls class="mb-3">
+                    <source src="{{ party.left_video.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            {% endif %}
+            {% if party.left_content %}
+                <p style="color: rgb(226, 93, 206);">{{ party.left_content }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Right Side -->
+        <div class="col-md-6 mb-4">
+            {% if party.right_content %}
+                <p class="py-5" style="color: deeppink; font-style: italic;"> {{ party.right_content }}</p>
+            {% endif %}
+            {% if party.right_subcontent %}
+                <small style="color: sienna;">{{ party.right_subcontent }}</small>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<!-- perfectsecion -->
+
+<div class="container ">
+    {% if section.title %} 
+        <h2 style="color: rgb(26, 219, 200); font-style: italic;" class="text-center mb-4">{{ section.title }}</h2>
+    {% endif %}
+    {% if section.subtitle %}
+        <p style="color: rgb(142, 8, 131);" class="text-center mb-4">{{ section.subtitle }}</p>
+    {% endif %}
+
+  
+
+    <div  class="row text-center">
+        {% for container in section.containers.all %}
+            <div  class="col-md-4 col-sm-6 mb-4 d-flex align-items-stretch">
+                <div style="width:100%; background:#96bbb8; border:1px solid #d93131; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:flex-start; box-shadow:0 4px 8px rgba(0,0,0,0.05);">
+                    {% if container.image %}
+                        <img src="{{ container.image.url }}" class="img-fluid mb-3" alt="Container Image" style="max-height:150px; object-fit:cover; border-radius:5px;">
+                    {% endif %}
+                    <p style="color:#333; font-size:1rem; margin-top:10px;">{{ container.content }}</p>
+                </div>
+            </div>
+        {% endfor %}
+      </div>
+  </div>
+
+
+   {% if section.video %}
+    <div class="mt-4 text-center d-flex justify-content-center">
+        <video controls 
+               style="width:100%; max-width:800px; height:auto; border:2px solid #007bff; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+            <source src="{{ section.video.url }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+{% endif %}
+
+</div>
+{% endblock %}

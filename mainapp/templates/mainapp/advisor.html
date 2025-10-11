@@ -1,0 +1,99 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+
+{% block title %}Advisor{% endblock %}
+
+{% block content %}
+
+<!-- ScienceBulb -->
+
+<div class="container py-5">
+    {% if section.name %}
+        <h1 class="text-center mb-3" style="color: #28a745;">
+            {{ section.name }}
+        </h1>
+    {% endif %}
+    {% if section.subname %}
+        <p class="text-center mb-4" style="color:#de65e2; font-style:italic;">
+            {{ section.subname }}
+        </p>
+    {% endif %}
+
+    <div class="row mt-4 align-items-start">
+        <!-- Left Side (Tamil) -->
+        <div class="col-md-6 mb-4">
+            {% if section.tamil_content %}
+                <p style="font-size:1rem; color:#333;">{{ section.tamil_content }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Right Side (English) -->
+        <div class="col-md-6 mb-4">
+            {% if section.english_content %}
+                <p style="font-size:1rem; font-style:italic; color:#555;">{{ section.english_content }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<!-- pagefound -->
+
+
+<div class="container ">
+    <!-- Section Title -->
+    {% if page.title %}
+        <h1 class="text-center mb-4" style="color: #28a745;">
+            {{ page.title }}
+        </h1>
+    {% endif %}
+
+    <!-- Section Subtitle -->
+    {% if page.subtitle %}
+        <p class="text-center mb-5" style="color:#1d857e; font-style:italic; font-size:1.05rem;">
+            {{ page.subtitle }}
+        </p>
+    {% endif %}
+
+    <!-- Containers Row -->
+    <div class="row g-4 text-center">
+        {% for container in page.containers.all %}
+        <div class="col-lg-3 col-md-4 col-sm-6 d-flex align-items-stretch">
+            
+            <!-- Outer Card Border -->
+            <div class="w-100 p-4 rounded shadow-sm"
+                 style="border:3px solid #0fd1df; background:#f9f9f9; transition: all 0.3s ease;"
+                 onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.15)';"
+                 onmouseout="this.style.transform='none'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)';">
+
+                <!-- Image with Border -->
+                {% if container.image %}
+                <div class="mb-3 p-1" style="background:#ffffff; border-radius:10px;">
+                    <img src="{{ container.image.url }}" alt="{{ container.name }}"
+                         class="img-fluid rounded"
+                         style="width:100%; max-height:180px; object-fit:cover; border:2px solid #28a745; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1); transition: all 0.3s ease;"
+                         onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#1e7e34';"
+                         onmouseout="this.style.transform='scale(1)'; this.style.borderColor='#28a745';">
+                </div>
+                {% endif %}
+
+                <!-- Content Border -->
+                <div class="p-3 mt-3" style=" border-radius:6px; background:#ffffff;">
+                    <h5 class="mt-2 fw-semibold" style="color:#1fbacc;">{{ container.name }}</h5>
+                    <p style="font-size:0.9rem; line-height:1.5; color:#060908; font-style: italic;">
+                        {{ container.subcontent }}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+            <p class="text-center text-muted">No containers found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+
+
+{% endblock %}

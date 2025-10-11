@@ -1,0 +1,92 @@
+/* =========================
+   General Body
+========================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color: #f4f7f8;
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   English & Tamil Story
+========================= */
+.english-section, .tamil-section {
+    background-color: #ffffff;
+    padding: 60px 50px;
+    border-radius: 25px;
+    margin-bottom: 60px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover Elevation & Glow */
+.english-section:hover, .tamil-section:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+}
+
+/* Animated Background Gradient (Subtle Glow) */
+.english-section::before, .tamil-section::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(120deg, rgba(0,123,255,0.2), rgba(0,255,192,0.2), rgba(255,0,123,0.2));
+    animation: rotateGradient 12s linear infinite;
+    z-index: 0;
+    border-radius: 30px;
+}
+
+@keyframes rotateGradient {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Content should be above gradient */
+.english-section h2, .tamil-section h2,
+.english-section p, .tamil-section p,
+.english-section img, .tamil-section img {
+    position: relative;
+    z-index: 1;
+}
+
+/* Heading Styling */
+.english-section h2, .tamil-section h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #007bff;
+    margin-bottom: 25px;
+    font-style: italic;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Paragraph Styling */
+.english-section p, .tamil-section p {
+    font-size: 1.25rem;
+    color: #555;
+    max-width: 850px;
+    margin: 0 auto 30px auto;
+    line-height: 1.8;
+}
+
+/* Image Styling */
+.english-section img, .tamil-section img {
+    max-width: 100%;
+    border-radius: 25px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.english-section img:hover, .tamil-section img:hover {
+    transform: scale(1.07) rotate(-1deg);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+

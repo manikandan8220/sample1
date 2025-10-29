@@ -3,20 +3,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}{{ navbar.site_name|default:"Science Park" }}{% endblock %}</title>
-  
+
   <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
   <link rel="stylesheet" href="{% static 'mainapp/css/style.css' %}">
   <link rel="stylesheet" href="{% static 'mainapp/css/ourstory.css' %}">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
   <!-- ✅ Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
     <div class="container">
+      <!-- Brand Logo -->
       <a class="navbar-brand" href="{% url 'index' %}">
         {% if navbar and navbar.logo %}
           <img src="{{ navbar.logo.url }}" alt="Logo" class="logo">
@@ -25,97 +30,107 @@
         {% endif %}
       </a>
 
+      <!-- Toggler -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
 
+      <!-- Nav Links -->
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
         <ul class="navbar-nav align-items-center">
-          {% if navbar %}
-            {% for item in navbar.items.all %}
-              <li class="nav-item">
-                <a class="nav-link {% if item.is_donate %}donate{% endif %}" href="{{ item.link }}">{{ item.title }}</a>
-              </li>
-            {% endfor %}
-          {% else %}
-            <li class="nav-item"><a class="nav-link" href="#">Our World</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'ourstory' %}">Our Story</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'activities' %}">Activities</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'partytime' %}">Party Time</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'gallery' %}">Gallery</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'advisor' %}">Advisor</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'donate' %}">Donate</a></li>
-          {% endif %}
+          <!-- ✅ Always use Django URL tags to ensure instant navigation -->
+          <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Our World</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'ourstory' %}">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'activities' %}">Activities</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'partytime' %}">Party Time</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'gallery' %}">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'advisor' %}">Advisor</a></li>
+          <li class="nav-item"><a class="nav-link donate" href="{% url 'donate' %}">Donate</a></li>
 
-          <li class="nav-item">
-            {% if navbar %}
-              <a class="btn contact-btn" href="{{ navbar.contact_btn_link }}">{{ navbar.contact_btn_text }}</a>
-            {% else %}
-              <a class="btn contact-btn" href="#">Contact</a>
-            {% endif %}
-          </li>
+          <!-- Contact Button -->
+     <li class="nav-item">
+        <a class="nav-link text-white fw-semibold px-3 py-2 rounded-3" 
+          href="{% url 'contact' %}" 
+          style="
+              background-color:#e91e63;
+              border:2px solid #e91e63;
+              transition:0.3s;
+              margin-left:8px;
+              display:inline-block;
+          "
+          onmouseover="this.style.backgroundColor='#c2185b'"
+          onmouseout="this.style.backgroundColor='#e91e63'">
+          Contact
+        </a>
+      </li>
+
+
         </ul>
       </div>
     </div>
   </nav>
 
   <!-- ✅ Page Body -->
-  {% block content %}{% endblock %}
-<!-- ✅ Footer -->
-<footer class="site-footer text-white pt-5 pb-4">
-  <div class="container">
-    <div class="row gy-4">
-      
-      <!-- Column 1 -->
-      <div class="col-lg-3 col-md-6 col-sm-12">
-        <h5 class="footer-title">{{ footer.site_name }}</h5>
-        <p class="footer-text mt-3">{{ footer.about_text }}</p>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ✅ Footer -->
+  <footer id="footer" class="site-footer text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row gy-4">
+        <!-- Column 1 -->
+        <div class="col-lg-3 col-md-6 col-sm-12">
+          <h5 class="footer-title">{{ footer.site_name }}</h5>
+          <p class="footer-text mt-3">{{ footer.about_text }}</p>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="col-lg-3 col-md-6 col-sm-12">
+          <h5 class="footer-title">Details Info</h5>
+          <ul class="list-unstyled mt-3">
+            <li><a href="{% url 'ourstory' %}" class="footer-link text-white">Our Story</a></li>
+            <li><a href="{% url 'activities' %}" class="footer-link text-white">Activities</a></li>
+            <li><a href="{% url 'partytime' %}" class="footer-link text-white">Party Time</a></li>
+            <li><a href="{% url 'gallery' %}" class="footer-link text-white">Gallery</a></li>
+            <li><a href="{% url 'advisor' %}" class="footer-link text-white">Advisor</a></li>
+            <li><a href="{% url 'donate' %}" class="footer-link text-white">Donate</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="col-lg-3 col-md-6 col-sm-12">
+          <h5 class="footer-title">Find Us</h5>
+          {% if footer.map_image %}
+            <a href="{{ footer.map_url }}" target="_blank" class="d-block mt-3">
+              <img src="{{ footer.map_image.url }}" alt="Find Us" class="img-fluid rounded shadow-sm footer-map">
+            </a>
+          {% endif %}
+        </div>
+
+        <!-- Column 4 -->
+        <div class="col-lg-3 col-md-6 col-sm-12">
+          <h5 class="footer-title">Contact Us</h5>
+          <ul class="list-unstyled mt-3 footer-contact">
+            {% if footer.address %}<li>📍 {{ footer.address }}</li>{% endif %}
+            {% if footer.email1 %}<li>✉️ {{ footer.email1 }}</li>{% endif %}
+            {% if footer.email2 %}<li>✉️ {{ footer.email2 }}</li>{% endif %}
+            {% if footer.phone %}<li>📞 {{ footer.phone }}</li>{% endif %}
+          </ul>
+        </div>
       </div>
 
-      <!-- Column 2 -->
-      <div class="col-lg-3 col-md-6 col-sm-12">
-        <h5 class="footer-title">Details Info</h5>
-        <ul class="list-unstyled mt-3">
-          {% for link in footer_links %}
-            <li class="mb-2">
-              <a style="color: aliceblue;" href="#" class="footer-link">{{ link }}</a>
-            </li>
-          {% endfor %}
-        </ul>
-      </div>
+      <hr class="mt-5 mb-3 border-light opacity-25">
 
-      <!-- Column 3 -->
-      <div class="col-lg-3 col-md-6 col-sm-12">
-        <h5 class="footer-title">Find Us</h5>
-        {% if footer.map_image %}
-          <a href="{{ footer.map_url }}" target="_blank" class="d-block mt-3">
-            <img src="{{ footer.map_image.url }}" alt="Find Us" class="img-fluid rounded shadow-sm footer-map">
-          </a>
-        {% endif %}
+      <div class="text-center">
+        <p class="mb-1">{{ footer.copyright_text }}</p>
+        <small>
+          Developed & Maintained by
+          <b>VETRI IT Systems Private Limited</b>, Surandai & Tirunelveli
+        </small>
       </div>
-
-      <!-- Column 4 -->
-      <div class="col-lg-3 col-md-6 col-sm-12">
-        <h5 class="footer-title">Contact Us</h5>
-        <ul class="list-unstyled mt-3 footer-contact">
-          <li>📍 {{ footer.address }}</li>
-          <li>✉️ {{ footer.email1 }}</li>
-          <li>✉️ {{ footer.email2 }}</li>
-          <li>📞 {{ footer.phone }}</li>
-        </ul>
-      </div>
-
     </div>
-
-    <hr class="mt-5 mb-3 border-light opacity-25">
-
-    <div class="text-center">
-      <p class="mb-1">{{ footer.copyright_text }}</p>
-      <small>Developed & Maintained by <b>VETRI IT Systems Private Limited</b>, Surandai & Tirunelveli</small>
-    </div>
-  </div>
-</footer>
-
+  </footer>
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

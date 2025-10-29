@@ -9,11 +9,85 @@
 <!-- ScienceBulb -->
 
 <div class="container py-5">
-    {% if section.name %}
-        <h1 class="text-center mb-3" style="color: #28a745;">
-            {{ section.name }}
-        </h1>
-    {% endif %}
+  
+
+<div class="container py-5">
+    <div class="row align-items-center">
+        <!-- ===== Left Side: Title ===== -->
+        <div class="col-md-6">
+            {% if section.name %}
+                <h1 style="color: #28a745;">
+                    {{ section.name }}
+                </h1>
+            {% endif %}
+            {% if section.subname %}
+                <p style="color:#555; font-style:italic;">
+                    {{ section.subname }}
+                </p>
+            {% endif %}
+        </div>
+
+        <!-- ===== Right Side: Animated Images ===== -->
+        <div class="col-md-6 position-relative" style="height:250px; overflow:hidden;">
+            <!-- Image Left → Right + Up/Down -->
+            <img src="{% static 'mainapp/images/e-removebg-preview.png' %}" alt="left" 
+                 style="
+                    position:absolute; width:120px; 
+                    animation: float-left 6s ease-in-out infinite;
+                 ">
+
+            <!-- Image Right → Left + Up/Down -->
+            <img src="{% static 'mainapp/images/e-removebg-preview.png' %}" alt="right" 
+                 style="
+                    position:absolute; width:120px; 
+                    animation: float-right 6s ease-in-out infinite;
+                 ">
+        </div>
+    </div>
+</div>
+
+<!-- ===== Inline Animations ===== -->
+<style>
+/* Left image: bottom-left → top-right → bottom-left */
+@keyframes float-left {
+    0% { left:-150px; top:200px; }
+    25% { left:25%; top:50px; }
+    50% { left:50%; top:200px; }
+    75% { left:75%; top:50px; }
+    100% { left:110%; top:200px; }
+}
+
+/* Right image: top-right → bottom-left → top-right */
+@keyframes float-right {
+    0% { left:100%; top:50px; }
+    25% { left:75%; top:200px; }
+    50% { left:50%; top:50px; }
+    75% { left:25%; top:200px; }
+    100% { left:-150px; top:50px; }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     {% if section.subname %}
         <p class="text-center mb-4" style="color:#de65e2; font-style:italic;">
             {{ section.subname }}

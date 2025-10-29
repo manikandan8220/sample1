@@ -28,6 +28,22 @@ DEBUG = True
 ALLOWED_HOSTS = ['*']
 
 
+
+from django.contrib.messages import constants as messages
+
+MESSAGE_TAGS = {
+    messages.SUCCESS: 'alert-success',
+    messages.ERROR: 'alert-danger',
+    messages.WARNING: 'alert-warning',
+    messages.INFO: 'alert-info',
+}
+
+
+
+
+
+
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -118,7 +134,6 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'mainapp' / 'static']
-
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'

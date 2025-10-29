@@ -33,14 +33,43 @@
         </div>
 
         <!-- Right Side -->
-        <div class="col-md-6 mb-4">
-            {% if party.right_content %}
-                <p class="py-5" style="color: deeppink; font-style: italic;"> {{ party.right_content }}</p>
-            {% endif %}
-            {% if party.right_subcontent %}
-                <small style="color: sienna;">{{ party.right_subcontent }}</small>
-            {% endif %}
-        </div>
+        <div class="col-md-6 mb-4 position-relative" style="height:300px; overflow:hidden; border-radius:10px;">
+
+    <!-- ===== Floating Static Image ===== -->
+    <img src="{% static 'mainapp/images/ball-removebg-preview.png' %}" alt="Right Image"
+         style="
+            position:absolute;
+            top:50%; left:50%;
+            width:150px;
+            transform:translate(-20%, -20%);
+            animation: float-updown 4s ease-in-out infinite alternate;
+            z-index:1;
+            border-radius:10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+         ">
+
+    <!-- ===== Text Over Image ===== -->
+    <div style="position:relative; z-index:2; padding:15px;">
+        {% if party.right_content %}
+            <p class="py-3" style="color: deeppink; font-style: italic; font-weight:500;">
+                {{ party.right_content }}
+            </p>
+        {% endif %}
+        {% if party.right_subcontent %}
+            <small style="color: sienna;">{{ party.right_subcontent }}</small>
+        {% endif %}
+    </div>
+</div>
+
+<!-- ===== Inline Animation ===== -->
+<style>
+@keyframes float-updown {
+    0% { transform: translate(-100%, -40%); }
+    50% { transform: translate(100%, -20%); }
+    100% { transform: translate(-50%, -100%); }
+}
+</style>
+
     </div>
 </div>
 
@@ -48,9 +77,52 @@
 <!-- perfectsecion -->
 
 <div class="container ">
+ 
+
+
+          <div class="container py-5 position-relative overflow-hidden">
     {% if section.title %} 
-        <h2 style="color: rgb(26, 219, 200); font-style: italic;" class="text-center mb-4">{{ section.title }}</h2>
+        <h2 style="color: rgb(26, 219, 200); font-style: italic;" class="text-center mb-4 position-relative" style="z-index:2;">
+            {{ section.title }}
+        </h2>
     {% endif %}
+
+    <!-- ===== Moving Image Right → Left ===== -->
+    <img src="{% static 'mainapp/images/e-removebg-preview.png' %}" alt="moving image"
+         style="
+            position:absolute;
+            top:50%; right:-200px;
+            width:150px;
+            transform:translateY(-50%);
+            animation: slide-right-left 8s linear infinite;
+            z-index:1;
+         ">
+</div>
+
+<!-- ===== Inline Animation ===== -->
+<style>
+@keyframes slide-right-left {
+    0% { right:-200px; }
+    100% { right:100%; }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     {% if section.subtitle %}
         <p style="color: rgb(142, 8, 131);" class="text-center mb-4">{{ section.subtitle }}</p>
     {% endif %}

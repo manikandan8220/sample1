@@ -225,3 +225,33 @@ def donate_view(request):
         'expense_section': expense_section,
         'service_section': service_section
     })
+
+
+
+
+#..................... contact........................
+
+
+
+from django.shortcuts import render
+from django.contrib import messages
+from .models import NavbarConfig, Footer
+
+def contact_view(request):
+    navbar = NavbarConfig.objects.first()
+    footer = Footer.objects.first()
+
+    if request.method == "POST":
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        message = request.POST.get('message')
+
+        # (Optional) You can save or send email here later
+
+        messages.success(request, f"Thank you {name}! Your message has been sent successfully 🎉")
+
+    return render(request, 'mainapp/contact.html', {
+        'navbar': navbar,
+        'footer': footer
+    })
+

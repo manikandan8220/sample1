@@ -1,6 +1,5 @@
 from django.urls import path
-from . import views 
-
+from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),                     
@@ -12,5 +11,7 @@ urlpatterns = [
     path('gallery/', views.gallery, name='gallery'),
     path('advisor/', views.advisor_view, name='advisor'),
     path('donate/', views.donate_view, name='donate'),
-    
+    path('contact/', views.contact_view, name='contact'),
+
+  
 ]

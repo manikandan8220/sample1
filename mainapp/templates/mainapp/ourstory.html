@@ -9,47 +9,311 @@
 
 {% block content %}
 
-
-
-
 <!-- 🌐 English Section -->
 {% if story %}
-  <div class="english-section text-center mb-5">
-    <h2>{{ story.title_en }}</h2>
-    <p>{{ story.subtitle_en }}</p>
+<div class="english-section text-center mb-5">
 
-    {% if story.image_en %}
-      <div class="text-center">
-        <img src="{{ story.image_en.url }}" alt="{{ story.title_en }}" class="img-fluid rounded shadow">
-      </div>
-    {% endif %}
+  <!-- 🌼 Bee + Butterfly Animation Section -->
+  <div class="text-center my-5 position-relative d-inline-block" style="padding:60px;">
+
+    <!-- Title -->
+    <h2
+      class="fw-bold"
+      style="position:relative; z-index:2; font-size:2rem; color:#ffb703; text-shadow:0 2px 5px rgba(0,0,0,0.3);"
+    >
+      {{ story.title_en }}
+    </h2>
+
+    <!-- 🐝 Bee Orbit -->
+    <div
+      class="position-absolute top-50 start-50"
+      style="
+        width:220px;
+        height:220px;
+        margin-top:-110px;
+        margin-left:-110px;
+        animation:orbit-rotate 6s linear infinite;
+        transform-origin:center center;
+      "
+    >
+      <img
+        src="{% static 'mainapp/images/e-removebg-preview.png' %}"
+        alt="bee"
+        width="45"
+        style="
+          position:absolute;
+          top:0;
+          left:50%;
+          transform:translate(-50%,-50%) rotate(0deg);
+          filter:drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+          animation:bee-tilt 1.2s ease-in-out infinite alternate;
+        "
+      />
+    </div>
+
+    <!-- 🦋 Left Butterfly -->
+    <img
+      src="{% static 'mainapp/images/b2-removebg-preview.png' %}"
+      alt="butterfly left"
+      class="position-absolute"
+      style="
+        width:180px;
+        left:-520px;
+        top:50%;
+        transform:translateY(-50%);
+        animation:fly-left 4s ease-in-out infinite alternate;
+      "
+    />
+
+    <!-- 🦋 Right Butterfly -->
+    <img
+      src="{% static 'mainapp/images/b1-removebg-preview.png' %}" 
+      alt="butterfly right"
+      class="position-absolute"
+      style="
+        width:180px;
+        right:-520px;
+        top:50%;
+        transform:translateY(-50%) scaleX(-1);
+        animation:fly-right 4s ease-in-out infinite alternate;
+      "
+    />
   </div>
-{% else %}
-  <p>No English story content found.</p>
+
+  <!-- ✨ Inline CSS Animations -->
+  <style>
+    /* 🐝 Bee Orbit Rotation */
+    @keyframes orbit-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 🐝 Bee Tilt Animation */
+    @keyframes bee-tilt {
+      from { transform: translate(-50%, -50%) rotate(12deg); }
+      to { transform: translate(-50%, -50%) rotate(-12deg); }
+    }
+
+    /* 🦋 Left Butterfly Animation */
+    @keyframes fly-left {
+      0% {
+        transform: translateY(-50%) translateX(0) rotate(0deg);
+        opacity: 0.6;
+      }
+      50% {
+        transform: translateY(-60%) translateX(60px) rotate(10deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-50%) translateX(130px) rotate(-8deg);
+        opacity: 0.9;
+      }
+    }
+
+    /* 🦋 Right Butterfly Animation */
+    @keyframes fly-right {
+      0% {
+        transform: translateY(-50%) translateX(0) scaleX(-1) rotate(0deg);
+        opacity: 0.6;
+      }
+      50% {
+        transform: translateY(-60%) translateX(-60px) scaleX(-1) rotate(-10deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-50%) translateX(-130px) scaleX(-1) rotate(8deg);
+        opacity: 0.9;
+      }
+    }
+
+    /* 🖐️ Pause animation on hover */
+    .english-section:hover img {
+      animation-play-state: paused;
+    }
+  </style>
+</div>
 {% endif %}
 
+<!-- 🌼 Subtitle & Image -->
+<p class="text-center">{{ story.subtitle_en }}</p>
 
-{% if story.title_ta %}
-  <div class="tamil-section text-center mt-5">
-    <h2>{{ story.title_ta }}</h2>
-    <p>{{ story.subtitle_ta }}</p>
-
-    {% if story.image_ta %}
-      <div class="text-center">
-        <img src="{{ story.image_ta.url }}" alt="{{ story.title_ta }}" class="img-fluid rounded shadow">
-      </div>
-    {% endif %}
+{% if story.image_en %}
+  <div class="text-center">
+    <img src="{{ story.image_en.url }}" alt="{{ story.title_en }}" class="img-fluid rounded shadow">
   </div>
-{% else %}
-  <p>No Tamil story content found.</p>
 {% endif %}
-
 
 <hr class="my-5">
+
+
+
 
 <!-- 🇮🇳 Tamil Section -->
 
 
+
+
+{% if story.title_ta %}
+  <div class="tamil-section text-center mt-5">
+
+    <!-- 🐝🌸 Bee + Butterfly Animation (Tamil Title) -->
+    <div class="text-center my-5 position-relative d-inline-block" style="padding:60px;">
+
+      <!-- Tamil Title -->
+      <h2
+        class="fw-bold"
+        style="position:relative; z-index:2; font-size:2rem; color:#ff4d6d; text-shadow:0 2px 5px rgba(0,0,0,0.3); font-family:'Latha', sans-serif;"
+      >
+        {{ story.title_ta }}
+      </h2>
+
+      <!-- 🐝 Bee Orbit -->
+      <div
+        class="position-absolute top-50 start-50"
+        style="
+          width:220px;
+          height:220px;
+          margin-top:-110px;
+          margin-left:-110px;
+          animation:orbit-rotate 6s linear infinite;
+          transform-origin:center center;
+        "
+      >
+        <img
+          src="{% static 'mainapp/images/e-removebg-preview.png' %}"
+          alt="bee"
+          width="45"
+          style="
+            position:absolute;
+            top:0;
+            left:50%;
+            transform:translate(-50%,-50%) rotate(0deg);
+            filter:drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            animation:bee-tilt 1.2s ease-in-out infinite alternate;
+          "
+        />
+      </div>
+
+      <!-- 🦋 Left Butterfly -->
+      <img
+        src="{% static 'mainapp/images/b2-removebg-preview.png' %}"
+        alt="butterfly left"
+        class="position-absolute"
+        style="
+          width:150px;
+          left:-520px;
+          top:50%;
+          transform:translateY(-50%);
+          animation:fly-left 4s ease-in-out infinite alternate;
+        "
+      />
+
+      <!-- 🦋 Right Butterfly -->
+      <img
+        src="{% static 'mainapp/images/b1-removebg-preview.png' %}"
+        alt="butterfly right"
+        class="position-absolute"
+        style="
+          width:150px;
+          right:-520px;
+          top:50%;
+          transform:translateY(-50%) scaleX(-1);
+          animation:fly-right 4s ease-in-out infinite alternate;
+        "
+      />
+    </div>
+
+    <!-- Tamil Subtitle -->
+    <p class="text-center" style="font-size:1.2rem; color:#222; font-family:'Latha', sans-serif;">
+      {{ story.subtitle_ta }}
+    </p>
+
+    <!-- Tamil Image -->
+    {% if story.image_ta %}
+      <div class="text-center">
+        <img src="{{ story.image_ta.url }}" alt="{{ story.title_ta }}" class="img-fluid rounded shadow" style="max-width:500px;">
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- 🎨 Inline CSS Animations -->
+  <style>
+    /* 🐝 Bee Orbit Rotation */
+    @keyframes orbit-rotate {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* 🐝 Bee Tilt Animation */
+    @keyframes bee-tilt {
+      from { transform: translate(-50%, -50%) rotate(12deg); }
+      to { transform: translate(-50%, -50%) rotate(-12deg); }
+    }
+
+    /* 🦋 Left Butterfly */
+    @keyframes fly-left {
+      0% {
+        transform: translateY(-50%) translateX(0) rotate(0deg);
+        opacity: 0.6;
+      }
+      50% {
+        transform: translateY(-60%) translateX(60px) rotate(10deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-50%) translateX(130px) rotate(-8deg);
+        opacity: 0.9;
+      }
+    }
+
+    /* 🦋 Right Butterfly */
+    @keyframes fly-right {
+      0% {
+        transform: translateY(-50%) translateX(0) scaleX(-1) rotate(0deg);
+        opacity: 0.6;
+      }
+      50% {
+        transform: translateY(-60%) translateX(-60px) scaleX(-1) rotate(-10deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-50%) translateX(-130px) scaleX(-1) rotate(8deg);
+        opacity: 0.9;
+      }
+    }
+
+    /* 🖐️ Pause animation on hover */
+    .tamil-section:hover img {
+      animation-play-state: paused;
+    }
+  </style>
+
+{% else %}
+  <p class="text-center text-muted">No Tamil story content found.</p>
+{% endif %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<hr class="my-5">
+
+<!-- 📜 Content Sections -->
 <section class="content-section py-5">
   <div class="container">
     {% for section in sections %}
@@ -75,7 +339,6 @@
                onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='#d63384';"
                onmouseout="this.style.transform='scale(1)'; this.style.borderColor='#6f42c1';">
         </div>
-
       </div>
     {% empty %}
       <p class="text-center text-muted">No Tamil sections found.</p>
@@ -83,14 +346,9 @@
   </div>
 </section>
 
-
-
-
-
+<!-- 👥 Board of Trustees -->
 <section class="team-section py-5">
   <div class="container">
-    
-    <!-- ✅ Section Title & Subtitle -->
     <div class="text-center mb-5">
       <h2 style="color:#8B0000; font-weight:700; font-size:2.2rem;">Board of Trustees</h2>
       <p style="color:#2ed07f; font-style:italic; font-size:1.1rem;">
@@ -98,7 +356,6 @@
       </p>
     </div>
 
-    <!-- ✅ Team Members -->
     <div class="row">
       {% for member in team_members %}
       <div class="col-lg-4 col-md-6 col-sm-12 text-center mb-4 d-flex align-items-stretch">
@@ -108,10 +365,10 @@
              onmouseout="this.style.transform='none'; this.style.boxShadow='0 2px 6px rgba(0,0,0,0.05)';">
 
           {% if member.image %}
-          <div class="mb-3 d-inline-block" style="position:relative;">
+          <div class="mb-3 d-inline-block">
             <img src="{{ member.image.url }}" alt="{{ member.name }}"
                  class="img-fluid rounded-circle"
-                 style="width:150px; height:150px; border:1px solid red; border-radius:50%; 
+                 style="width:150px; height:150px; border:1px solid red; border-radius:50%;
                         box-shadow:0 3px 8px rgba(0,0,0,0.1); transition: all 0.3s ease;"
                  onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='darkred';"
                  onmouseout="this.style.transform='scale(1)'; this.style.borderColor='red';">
@@ -125,12 +382,7 @@
       </div>
       {% endfor %}
     </div>
-
   </div>
 </section>
 
-
-
-
 {% endblock %}
-

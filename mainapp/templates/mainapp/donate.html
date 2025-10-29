@@ -9,9 +9,97 @@
 
 <div class="container py-5">
     {% if section.title %} 
-        <h1 class="text-center mb-4 py-3" style="color: #df0fa4; font-style: italic;">
-            {{ section.title }}
-        </h1>
+      
+        <div class="position-relative text-center py-5 overflow-hidden" style="height:250px;">
+            <!-- 🌸 Title -->
+            <h1 class="text-center mb-4 py-3 position-relative" 
+                style="color:#df0fa4; font-style:italic; z-index:2;">
+                {{ section.title }}
+            </h1>
+
+            <!-- 🦋 Left Image -->
+            <img src="{% static 'mainapp/images/b2-removebg-preview.png' %}" 
+                alt="butterfly"
+                style="
+                    position:absolute;
+                    top:-150px;
+                    left:45%;
+                    width:150px;
+                    transform:translateX(-50%);
+                    animation: fly-down-left 6s ease-in-out infinite;
+                    z-index:1;
+                ">
+
+            <!-- 🐝 Right Image -->
+            <img src="{% static 'mainapp/images/b1-removebg-preview.png' %}" 
+                alt="bee"
+                style="
+                    position:absolute;
+                    top:-150px;
+                    right:45%;
+                    width:150px;
+                    transform:translateX(50%);
+                    animation: fly-down-right 6s ease-in-out infinite;
+                    z-index:1;
+                ">
+            </div>
+
+            <!-- ✨ Inline CSS Animations -->
+            <style>
+            /* 🦋 Left image → comes down, then moves left */
+            @keyframes fly-down-left {
+            0% {
+                top: -150px;
+                left: 50%;
+                opacity: 0.8;
+                transform: translateX(-50%) rotate(0deg);
+            }
+            50% {
+                top: 60%;
+                left: 45%;
+                opacity: 1;
+                transform: translateX(-50%) rotate(10deg);
+            }
+            100% {
+                top: 110%;
+                left: 10%;
+                opacity: 0.5;
+                transform: translateX(-50%) rotate(-15deg);
+            }
+            }
+
+            /* 🐝 Right image → comes down, then moves right */
+            @keyframes fly-down-right {
+            0% {
+                top: -150px;
+                right: 50%;
+                opacity: 0.8;
+                transform: translateX(50%) rotate(0deg);
+            }
+            50% {
+                top: 60%;
+                right: 45%;
+                opacity: 1;
+                transform: translateX(50%) rotate(-10deg);
+            }
+            100% {
+                top: 110%;
+                right: 10%;
+                opacity: 0.5;
+                transform: translateX(50%) rotate(15deg);
+            }
+            }
+            </style>
+
+
+
+
+
+
+
+
+
+
     {% endif %}
 
     <div class="row mt-4 align-items-start">

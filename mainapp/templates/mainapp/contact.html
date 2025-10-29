@@ -1,0 +1,263 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mainapp/css/gallery.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Title Style */
+  .section-title {
+    font-weight: 700;
+    color: #f50d0d;
+    border-bottom: 3px solid #f50d0d;
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+
+  /* Form Card */
+  .contact-form {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    border-radius: 10px;
+    font-size: 16px;
+    height: 50px;
+  }
+
+  .contact-form textarea {
+    height: auto;
+  }
+
+  .contact-form button {
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #fff;
+    background-color: #f50d0d;
+    border: none;
+    transition: 0.3s;
+  }
+
+  .contact-form button:hover {
+    background-color: #d80909;
+  }
+
+  /* Contact Info Card */
+  .contact-info {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .red-box {
+    background-color: #dc3545;
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-height: 250px;
+  }
+
+  /* Responsive Fix */
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 1.5rem;
+      text-align: center;
+    }
+    .contact-form {
+      padding: 25px 20px;
+    }
+    .contact-info,
+    .red-box {
+      padding: 25px;
+      text-align: center;
+    }
+    .contact-info p {
+      font-size: 15px;
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+  @media (max-width: 992px) {
+    .contact-info {
+      text-align: center;
+    }
+    .red-box {
+      min-height: 200px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-info p {
+      font-size: 15px !important;
+    }
+
+    .red-box {
+      padding: 25px !important;
+      text-align: center;
+    }
+
+    .red-box h4 {
+      font-size: 18px;
+    }
+
+    .red-box p {
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .contact-info, .red-box {
+      padding: 20px !important;
+    }
+    .contact-info p {
+      font-size: 14px !important;
+    }
+  }
+
+</style>
+
+<!-- SUCCESS MESSAGE SECTION -->
+<div class="container mt-4">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert {{ message.tags }} text-center fw-semibold" style="border-radius:10px;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+<!-- SECTION 1: Title -->
+<div class="container text-center mt-5 px-3">
+  <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+    <img src="{% static 'mainapp/images/purple bee 2.png' %}" 
+         alt="icon" style="width:80px; height:80px; border-radius:50%; object-fit:cover;">
+    <div>
+      <h2 class="section-title">Play Learn Let's Connect</h2>
+      <p class="mt-2" style="color:#555; font-size:18px;">
+        Discover the joy of learning through fun,<br class="d-none d-md-block">
+        interactive, and creative activities.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: Contact Form -->
+<div class="container mt-5 px-3">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10 col-sm-12">
+      <form method="POST" class="contact-form">
+        {% csrf_token %}
+        <div class="text-center mb-4">
+          <h4 style="font-weight:700; line-height:1.6;">
+            Reach out to us with your questions, suggestions, or feedback.<br>
+            We'd love to hear from you!
+          </h4>
+        </div>
+
+        <div class="mb-4">
+          <label for="name" class="fw-semibold">Your Name</label>
+          <input type="text" id="name" name="name" class="form-control" placeholder="Enter your name" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="fw-semibold">Your Email</label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="message" class="fw-semibold">Your Message</label>
+          <textarea id="message" name="message" class="form-control" rows="5" placeholder="Write your message" required></textarea>
+        </div>
+
+        <div class="text-center mt-3">
+          <button type="submit" class="px-5 py-2">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: Contact Info Title -->
+<div class="container text-center mt-5 px-3">
+  <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+    <h2 class="section-title">Contact Information</h2>
+    <img src="{% static 'mainapp/images/yellow bee 6.png' %}" 
+         alt="icon"
+         style="width:60px; height:60px; border-radius:50%; object-fit:cover;">
+  </div>
+</div>
+
+<!-- SECTION 4: Contact Info + Red Box -->
+<div class="container mt-5 mb-5 px-3">
+  <div class="row g-4 align-items-stretch">
+    <!-- LEFT SIDE -->
+    <div class="col-lg-6 col-md-12">
+      <div class="contact-info h-100 p-4"
+           style="background:#fff; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+        <p style="font-size:16px; color:#333; line-height:1.7; margin-bottom:10px;">
+          Yemaraja Gardens, Periyar Nagar,<br>
+          Thaayaar Thooppu Road, Bungalow Surandai,<br>
+          Surandai - 627 859, Tenkasi District,<br>
+          Tamil Nadu, India.
+        </p>
+        <p style="font-size:16px; color:#333; margin-bottom:8px;">
+          arumugam@learnsciencepark.com
+        </p>
+        <p style="font-size:16px; color:#333; margin-bottom:8px;">
+          customersuport@learnscience.com
+        </p>
+        <p style="font-size:16px; color:#333; margin-bottom:0;">
+          +91 9444069888
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="col-lg-6 col-md-12 d-flex align-items-center justify-content-center">
+      <div class="red-box w-100 d-flex align-items-center justify-content-center p-4"
+           style="background:#dc3545; border-radius:15px; color:#fff; min-height:250px; 
+                  box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:0.3s;">
+        <div class="text-center">
+          <h4 style="font-weight:700;">We’d Love to Hear From You ❤️</h4>
+          <p style="font-size:16px; line-height:1.6;">
+            Contact us for any queries, suggestions, or collaborations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}

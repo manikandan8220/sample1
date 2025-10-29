@@ -74,22 +74,89 @@
 
 <!-- kural -->
 
-<section class="kural-section py-5">
-  <div class="container text-center">
-    {% if kural %}
-      <!-- Tamil Quote -->
-      <div class="mb-5">
-        <h2 class="fw-bold mb-3" style="color: #ff5722;font-style: italic;">தமிழ் குறள்</h2>
-        <blockquote class="fs-4 mb-2" style="color: gold;">{{ kural.kural_ta }}</blockquote>
-        <p class="text-muted">- {{ kural.writer_ta }}</p>
+      <section class="kural-section py-5">
+        <div class="container text-center">
+          {% if kural %}
+            <!-- Tamil Quote -->
+          <div class="position-relative mb-5 overflow-hidden" style="height:200px;">
+        <!-- 🌸 Tamil Kural Section -->
+        <div class="text-center position-relative" style="z-index:2;">
+            <h2 class="fw-bold mb-3" style="color: #ff5722; font-style: italic;">தமிழ் குறள்</h2>
+            <blockquote class="fs-4 mb-2" style="color: gold;">{{ kural.kural_ta }}</blockquote>
+            <p class="text-muted">- {{ kural.writer_ta }}</p>
+        </div>
+
+        <!-- 🦋 Animated Image (Right → Left + Up/Down) -->
+        <img src="{% static 'mainapp/images/e-removebg-preview.png' %}" 
+            alt="Animated Butterfly"
+            style="
+                position:absolute;
+                top:50%; 
+                right:-200px;
+                width:120px;
+                transform:translateY(-50%);
+                animation: fly-right-left 10s linear infinite, float-up-down 3s ease-in-out infinite alternate;
+                z-index:1;
+            ">
       </div>
 
+      <style>
+      /* Image moves Right → Left */
+      @keyframes fly-right-left {
+          0% { right:-200px; }
+          100% { right:110%; }
+      }
+
+      /* Image moves Up & Down smoothly */
+      @keyframes float-up-down {
+          0% { transform:translateY(-50%) translateY(0); }
+          100% { transform:translateY(-100%) translateY(-20px); }
+      }
+      </style>
+
+
       <!-- English Quote -->
-      <div>
-        <h2 class="fw-bold mb-3" style="color: #ff5722;font-style: italic;">English Quote</h2>
-        <blockquote class="fs-5 mb-2"style="color: gold;">{{ kural.kural_en }}</blockquote>
-        <p class="text-muted">- {{ kural.writer_en }}</p>
+           
+      <div class="position-relative mb-5 overflow-hidden" style="height:200px;">
+        <!-- 🌸 English Quote Section -->
+        <div class="text-center position-relative" style="z-index:2;">
+            <h2 class="fw-bold mb-3" style="color: #ff5722; font-style: italic;">English Quote</h2>
+            <blockquote class="fs-5 mb-2" style="color: gold;">{{ kural.kural_en }}</blockquote>
+            <p class="text-muted">- {{ kural.writer_en }}</p>
+        </div>
+
+        <!-- 🐝 Animated Image (Right → Left + Up/Down) -->
+        <img src="{% static 'mainapp/images/e-removebg-preview.png' %}" 
+            alt="Animated Bee"
+            style="
+                position:absolute;
+                top:50%;
+                right:-200px;
+                width:130px;
+                transform:translateY(-50%);
+                animation: fly-right-left 10s linear infinite, float-up-down 3s ease-in-out infinite alternate;
+                z-index:1;
+            ">
       </div>
+
+      <!-- ✨ Inline Animations (shared by Tamil + English sections) -->
+      <style>
+      /* Horizontal Movement: Right → Left */
+      @keyframes fly-right-left {
+          0% { right:-200px; }
+          100% { right:110%; }
+      }
+
+      /* Vertical Floating: Up & Down */
+      @keyframes float-up-down {
+          0% { transform:translateY(-50%) translateY(0); }
+          100% { transform:translateY(-100%) translateY(-25px); }
+      }
+      </style>
+
+
+
+
     {% else %}
       <p>No kural added yet.</p>
     {% endif %}
